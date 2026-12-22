@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T13:10:24.947Z",
+  "generated_at": "2026-12-22T13:10:49.194Z",
   "profile": {
     "login": "talibilat",
     "html_url": "https://github.com/talibilat",
@@ -8,7 +8,7 @@
     "followers": 6,
     "following": 6
   },
-  "merged_pull_requests": 366,
+  "merged_pull_requests": 538,
   "achievements": [
     {
       "slug": "pair-extraordinaire",
@@ -208,58 +208,6 @@
       ],
       "pushes": 2,
       "other_events": 2,
-      "activity_truncated": false
-    },
-    {
-      "name": "Machine-Leaning",
-      "full_name": "talibilat/Machine-Leaning",
-      "html_url": "https://github.com/talibilat/Machine-Leaning",
-      "description": null,
-      "language": "Jupyter Notebook",
-      "visibility": "public",
-      "default_branch": "main",
-      "stars": 0,
-      "forks": 0,
-      "open_issues": 0,
-      "pushed_at": "2026-12-04T21:29:37Z",
-      "updated_at": "2023-01-17T17:12:22Z",
-      "activity_window_days": 15,
-      "activity_days": [
-        "2026-12-08",
-        "2026-12-09",
-        "2026-12-10",
-        "2026-12-11",
-        "2026-12-12",
-        "2026-12-13",
-        "2026-12-14",
-        "2026-12-15",
-        "2026-12-16",
-        "2026-12-17",
-        "2026-12-18",
-        "2026-12-19",
-        "2026-12-20",
-        "2026-12-21",
-        "2026-12-22"
-      ],
-      "daily_activity": [
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0
-      ],
-      "pushes": 0,
-      "other_events": 0,
       "activity_truncated": false
     }
   ]

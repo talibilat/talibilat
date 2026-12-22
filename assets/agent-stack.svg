@@ -49,27 +49,17 @@
     <text class="meta" x="535" y="168">public</text>
     <text class="active" x="584" y="168">▲ active</text>
     <text class="progress mono" x="444" y="189">2 pushes / 15d  ·  2 other  ·  0 open  ·  pushed 2d ago</text>
-    <rect class="card" x="25" y="212" width="384" height="155" rx="10" />
+    <rect class="card" x="25" y="212" width="782" height="155" rx="10" />
     <text class="name" x="46" y="246">limit-bar</text>
     <text class="repo mono" x="46" y="265">talibilat/limit-bar</text>
-    <path class="spark" stroke="#f7812f" d="M238.0 237.0 L248.7 259.0 L259.4 259.0 L270.1 259.0 L280.9 259.0 L291.6 259.0 L302.3 259.0 L313.0 259.0 L323.7 259.0 L334.4 259.0 L345.1 259.0 L355.9 259.0 L366.6 259.0 L377.3 259.0 L388.0 259.0" />
-    <text class="body" x="46" y="291">A free macOS menu bar app for AI coding usage from Claude</text>
-    <text class="body" x="46" y="310">Code, Codex, Azure OpenAI, Anthropic, OpenAI, and local…</text>
+    <path class="spark" stroke="#f7812f" d="M636.0 237.0 L646.7 259.0 L657.4 259.0 L668.1 259.0 L678.9 259.0 L689.6 259.0 L700.3 259.0 L711.0 259.0 L721.7 259.0 L732.4 259.0 L743.1 259.0 L753.9 259.0 L764.6 259.0 L775.3 259.0 L786.0 259.0" />
+    <text class="body" x="46" y="291">A free macOS menu bar app for AI coding usage from Claude Code, Codex, Azure OpenAI, Anthropic, OpenAI, and local tools you</text>
+    <text class="body" x="46" y="310">configure</text>
     <circle cx="50" cy="331" r="4.5" fill="#4493c8" />
     <text class="meta" x="60" y="335">Swift</text>
     <text class="meta" x="137" y="335">public</text>
     <text class="active" x="186" y="335">▲ active</text>
     <text class="progress mono" x="46" y="356">2 pushes / 15d  ·  2 other  ·  0 open  ·  pushed 14d ago</text>
-    <rect class="card" x="423" y="212" width="384" height="155" rx="10" />
-    <text class="name" x="444" y="246">Machine-Leaning</text>
-    <text class="repo mono" x="444" y="265">talibilat/Machine-Leaning</text>
-    <path class="spark" stroke="#3fb950" d="M636.0 259.0 L646.7 259.0 L657.4 259.0 L668.1 259.0 L678.9 259.0 L689.6 259.0 L700.3 259.0 L711.0 259.0 L721.7 259.0 L732.4 259.0 L743.1 259.0 L753.9 259.0 L764.6 259.0 L775.3 259.0 L786.0 259.0" />
-    <text class="body" x="444" y="291">No description provided.</text>
-    <circle cx="448" cy="331" r="4.5" fill="#4493c8" />
-    <text class="meta" x="458" y="335">Jupyter Notebook</text>
-    <text class="meta" x="535" y="335">public</text>
-    <text class="quiet" x="584" y="335">● quiet</text>
-    <text class="progress mono" x="444" y="356">0 pushes / 15d  ·  0 other  ·  0 open  ·  pushed 17d ago</text>
     <rect class="card" x="25" y="379" width="384" height="106" rx="10" />
     <text class="name" x="50" y="414">Languages</text>
     <g clip-path="url(#language-bar)">
@@ -89,7 +79,7 @@
     <text class="label" x="545" y="453">followers</text>
     <text class="metric" x="624" y="433">x3</text>
     <text class="label" x="624" y="453">pull shark</text>
-    <text class="sub-label" x="624" y="469">366 merged PRs</text>
+    <text class="sub-label" x="624" y="469">538 merged PRs</text>
     <text class="metric" x="699" y="433">4</text>
     <text class="label" x="699" y="453">achievements</text>
   </g>

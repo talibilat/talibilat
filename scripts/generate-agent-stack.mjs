@@ -193,18 +193,18 @@ function sparkline(values, x, y, width, height) {
     .join(" ");
 }
 
-function card(repo, config, x, y) {
-  const [descriptionOne, descriptionTwo] = wrapText(repo.description);
+function card(repo, config, x, y, width = 384) {
+  const [descriptionOne, descriptionTwo] = wrapText(repo.description, width > 400 ? 125 : 57);
   const minimum = repo.activity_truncated ? "+" : "";
   const activityLabel = `${repo.pushes}${minimum} pushes / ${activityWindowDays}d  ·  ${repo.other_events}${minimum} other  ·  ${repo.open_issues} open  ·  pushed ${relativeAge(repo.pushed_at)}`;
   const active = repo.pushes > 0 || repo.other_events > 0;
   const status = active ? "▲ active" : "● quiet";
   const statusClass = active ? "active" : "quiet";
   return [
-    `<rect class="card" x="${x}" y="${y}" width="384" height="155" rx="10" />`,
+    `<rect class="card" x="${x}" y="${y}" width="${width}" height="155" rx="10" />`,
     `<text class="name" x="${x + 21}" y="${y + 34}">${escapeXml(repo.name.length > 24 ? `${repo.name.slice(0, 23)}…` : repo.name)}</text>`,
     `<text class="repo mono" x="${x + 21}" y="${y + 53}">${escapeXml(repo.full_name)}</text>`,
-    `<path class="spark" stroke="${config.color}" d="${sparkline(repo.daily_activity, x + 213, y + 25, 150, 22)}" />`,
+    `<path class="spark" stroke="${config.color}" d="${sparkline(repo.daily_activity, x + width - 171, y + 25, 150, 22)}" />`,
     `<text class="body" x="${x + 21}" y="${y + 79}">${escapeXml(descriptionOne)}</text>`,
     descriptionTwo ? `<text class="body" x="${x + 21}" y="${y + 98}">${escapeXml(descriptionTwo)}</text>` : null,
     `<circle cx="${x + 25}" cy="${y + 119}" r="4.5" fill="#4493c8" />`,
@@ -213,6 +213,18 @@ function card(repo, config, x, y) {
     `<text class="${statusClass}" x="${x + 161}" y="${y + 123}">${status}</text>`,
     `<text class="progress mono" x="${x + 21}" y="${y + 144}">${escapeXml(activityLabel)}</text>`,
   ].filter(Boolean).join("\n    ");
+}
+
+function cards(repositories) {
+  return repositories
+    .map((repo, index) => {
+      const last = index === repositories.length - 1;
+      const alone = last && index % 2 === 0;
+      const x = alone ? 25 : 25 + (index % 2) * 398;
+      const y = 45 + Math.floor(index / 2) * 167;
+      return card(repo, { color: cardColors[index] }, x, y, alone ? 782 : 384);
+    })
+    .join("\n    ");
 }
 
 function languageSummary(languageBytes) {
@@ -275,10 +287,7 @@ function buildSvg(data) {
   <g class="ui">
     <text class="heading" x="24" y="28">The agent stack</text>
     <text class="eyebrow mono" x="201" y="27">${activityWindowDays}-day GitHub activity</text>
-    ${card(data.featured_repositories[0], { color: cardColors[0] }, 25, 45)}
-    ${card(data.featured_repositories[1], { color: cardColors[1] }, 423, 45)}
-    ${card(data.featured_repositories[2], { color: cardColors[2] }, 25, 212)}
-    ${card(data.featured_repositories[3], { color: cardColors[3] }, 423, 212)}
+    ${cards(data.featured_repositories)}
     <rect class="card" x="25" y="379" width="384" height="106" rx="10" />
     <text class="name" x="50" y="414">Languages</text>
     <g clip-path="url(#language-bar)">
@@ -320,7 +329,11 @@ async function main() {
     const secondTotal = second.activity.pushes + second.activity.other_events;
     return secondTotal - firstTotal || Date.parse(second.repo.pushed_at) - Date.parse(first.repo.pushed_at);
   });
-  const featuredRepositories = withActivity.slice(0, featuredCount).map(({ repo, activity }) => ({
+  // Only repositories with activity inside the window are shown.
+  const featuredRepositories = withActivity
+    .filter(({ activity }) => activity.pushes + activity.other_events > 0)
+    .slice(0, featuredCount)
+    .map(({ repo, activity }) => ({
     name: repo.name,
     full_name: repo.full_name,
     html_url: repo.html_url,
