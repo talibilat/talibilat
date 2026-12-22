@@ -9,32 +9,9 @@ const outputPath = resolve(process.argv[2] || "assets/agent-stack.svg");
 const dataPath = resolve(process.argv[3] || "assets/agent-stack.json");
 const activityWindowDays = 15;
 
-const featured = [
-  {
-    displayName: "vox",
-    repo: "vox",
-    fallback: "The voice. Wake word, spoken replies, and sub-200ms barge-in.",
-    color: "#58a6ff",
-  },
-  {
-    displayName: "zentra",
-    repo: "zentra",
-    fallback: "The hands. Orchestration kernel for durable events and safe integration.",
-    color: "#a371f7",
-  },
-  {
-    displayName: "agent-trail",
-    repo: "agent-trail",
-    fallback: "The window. Visual observability for commands moving through Zentra.",
-    color: "#f7812f",
-  },
-  {
-    displayName: "limit-bar",
-    repo: "limit-bar",
-    fallback: "A free macOS menu bar app for AI coding usage and rate limits.",
-    color: "#3fb950",
-  },
-];
+const featuredCount = 4;
+const candidateCount = 12;
+const cardColors = ["#58a6ff", "#a371f7", "#f7812f", "#3fb950"];
 
 const languageColors = {
   Python: "#4493c8",
@@ -217,7 +194,7 @@ function sparkline(values, x, y, width, height) {
 }
 
 function card(repo, config, x, y) {
-  const [descriptionOne, descriptionTwo] = wrapText(repo.description || config.fallback);
+  const [descriptionOne, descriptionTwo] = wrapText(repo.description);
   const minimum = repo.activity_truncated ? "+" : "";
   const activityLabel = `${repo.pushes}${minimum} pushes / ${activityWindowDays}d  ·  ${repo.other_events}${minimum} other  ·  ${repo.open_issues} open  ·  pushed ${relativeAge(repo.pushed_at)}`;
   const active = repo.pushes > 0 || repo.other_events > 0;
@@ -225,7 +202,7 @@ function card(repo, config, x, y) {
   const statusClass = active ? "active" : "quiet";
   return [
     `<rect class="card" x="${x}" y="${y}" width="384" height="155" rx="10" />`,
-    `<text class="name" x="${x + 21}" y="${y + 34}">${escapeXml(config.displayName)}</text>`,
+    `<text class="name" x="${x + 21}" y="${y + 34}">${escapeXml(repo.name.length > 24 ? `${repo.name.slice(0, 23)}…` : repo.name)}</text>`,
     `<text class="repo mono" x="${x + 21}" y="${y + 53}">${escapeXml(repo.full_name)}</text>`,
     `<path class="spark" stroke="${config.color}" d="${sparkline(repo.daily_activity, x + 213, y + 25, 150, 22)}" />`,
     `<text class="body" x="${x + 21}" y="${y + 79}">${escapeXml(descriptionOne)}</text>`,
@@ -271,7 +248,7 @@ function buildSvg(data) {
   const language = languagePanel(data.languages);
   return `<svg xmlns="http://www.w3.org/2000/svg" width="844" height="505" viewBox="0 0 844 505" role="img" aria-labelledby="title description">
   <title id="title">The agent stack</title>
-  <desc id="description">Live GitHub data for Vox, Zentra, Agent Trail, Limit Bar, languages, repositories, followers, pull requests, and achievements.</desc>
+  <desc id="description">Live GitHub data for the four most recently active repositories, languages, repositories, followers, pull requests, and achievements.</desc>
   <defs>
     <style>
       .ui { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
@@ -298,10 +275,10 @@ function buildSvg(data) {
   <g class="ui">
     <text class="heading" x="24" y="28">The agent stack</text>
     <text class="eyebrow mono" x="201" y="27">${activityWindowDays}-day GitHub activity</text>
-    ${card(data.featured_repositories[0], featured[0], 25, 45)}
-    ${card(data.featured_repositories[1], featured[1], 423, 45)}
-    ${card(data.featured_repositories[2], featured[2], 25, 212)}
-    ${card(data.featured_repositories[3], featured[3], 423, 212)}
+    ${card(data.featured_repositories[0], { color: cardColors[0] }, 25, 45)}
+    ${card(data.featured_repositories[1], { color: cardColors[1] }, 423, 45)}
+    ${card(data.featured_repositories[2], { color: cardColors[2] }, 25, 212)}
+    ${card(data.featured_repositories[3], { color: cardColors[3] }, 423, 212)}
     <rect class="card" x="25" y="379" width="384" height="106" rx="10" />
     <text class="name" x="50" y="414">Languages</text>
     <g clip-path="url(#language-bar)">
@@ -330,33 +307,39 @@ async function main() {
     github(`/search/issues?q=${encodeURIComponent(`is:pr author:${username} is:merged`)}`),
   ]);
 
-  const repoByName = new Map(repos.map((repo) => [repo.name.toLowerCase(), repo]));
-  const featuredRepositories = await Promise.all(
-    featured.map(async (config) => {
-      const repo = repoByName.get(config.repo.toLowerCase()) || await github(`/repos/${username}/${config.repo}`);
-      const activity = await fetchRecentActivity(repo.name);
-      return {
-        name: repo.name,
-        full_name: repo.full_name,
-        html_url: repo.html_url,
-        description: repo.description,
-        language: repo.language,
-        visibility: repo.visibility,
-        default_branch: repo.default_branch,
-        stars: repo.stargazers_count,
-        forks: repo.forks_count,
-        open_issues: repo.open_issues_count,
-        pushed_at: repo.pushed_at,
-        updated_at: repo.updated_at,
-        activity_window_days: activityWindowDays,
-        activity_days: activity.days,
-        daily_activity: activity.daily_activity,
-        pushes: activity.pushes,
-        other_events: activity.other_events,
-        activity_truncated: activity.truncated,
-      };
-    }),
+  const candidates = repos
+    .filter((repo) => !repo.fork && !repo.archived && repo.name.toLowerCase() !== username.toLowerCase())
+    .sort((first, second) => Date.parse(second.pushed_at) - Date.parse(first.pushed_at))
+    .slice(0, candidateCount);
+  const withActivity = await Promise.all(
+    candidates.map(async (repo) => ({ repo, activity: await fetchRecentActivity(repo.name) })),
   );
+  // Most active first: events in the window, then the latest push as the tie-break.
+  withActivity.sort((first, second) => {
+    const firstTotal = first.activity.pushes + first.activity.other_events;
+    const secondTotal = second.activity.pushes + second.activity.other_events;
+    return secondTotal - firstTotal || Date.parse(second.repo.pushed_at) - Date.parse(first.repo.pushed_at);
+  });
+  const featuredRepositories = withActivity.slice(0, featuredCount).map(({ repo, activity }) => ({
+    name: repo.name,
+    full_name: repo.full_name,
+    html_url: repo.html_url,
+    description: repo.description,
+    language: repo.language,
+    visibility: repo.visibility,
+    default_branch: repo.default_branch,
+    stars: repo.stargazers_count,
+    forks: repo.forks_count,
+    open_issues: repo.open_issues_count,
+    pushed_at: repo.pushed_at,
+    updated_at: repo.updated_at,
+    activity_window_days: activityWindowDays,
+    activity_days: activity.days,
+    daily_activity: activity.daily_activity,
+    pushes: activity.pushes,
+    other_events: activity.other_events,
+    activity_truncated: activity.truncated,
+  }));
 
   const languageResponses = await mapWithConcurrency(repos.filter((repo) => !repo.fork), 8, async (repo) => {
     try {

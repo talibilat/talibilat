@@ -12,13 +12,9 @@
 
 </div>
 
-## Contribution graph
-
-[![Contribution graph](https://github-readme-activity-graph.vercel.app/graph?username=talibilat&bg_color=0d1117&color=8b949e&line=58a6ff&point=e6edf3&area=true&area_color=1f6feb&hide_border=true&radius=8)](https://github.com/talibilat)
-
 <div align="center">
 
-<img src="./assets/agent-stack.svg" width="100%" alt="The agent stack: Vox, Zentra, Agent Trail, and Limit Bar">
+<img src="./assets/agent-stack.svg" width="100%" alt="The agent stack: my four most recently active repositories">
 
 </div>
 
