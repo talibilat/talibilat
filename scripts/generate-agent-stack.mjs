@@ -1,12 +1,13 @@
 #!/usr/bin/env node
 
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 
 const username = process.env.GITHUB_USERNAME || "talibilat";
 const token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN || "";
-const outputPath = resolve(process.argv[2] || "assets/agent-stack.svg");
+const assetsDir = resolve(process.argv[2] || "assets");
 const dataPath = resolve(process.argv[3] || "assets/agent-stack.json");
+const readmePath = resolve(process.argv[4] || "README.md");
 const activityWindowDays = 15;
 
 const featuredCount = 4;
@@ -255,14 +256,7 @@ function languagePanel(languages) {
   return { segments: segments.join("\n      "), labels };
 }
 
-function buildSvg(data) {
-  const pullShark = data.achievements.find((achievement) => achievement.slug === "pull-shark");
-  const language = languagePanel(data.languages);
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="844" height="505" viewBox="0 0 844 505" role="img" aria-labelledby="title description">
-  <title id="title">The agent stack</title>
-  <desc id="description">Live GitHub data for the four most recently active repositories, languages, repositories, followers, pull requests, and achievements.</desc>
-  <defs>
-    <style>
+const styles = `
       .ui { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
       .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
       .heading { fill: #f0f6fc; font-size: 22px; font-weight: 700; }
@@ -280,15 +274,30 @@ function buildSvg(data) {
       .sub-label { fill: #7d8590; font-size: 9px; }
       .card { fill: #0d1117; stroke: #30363d; }
       .spark { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-    </style>
+    `;
+
+function svgDocument(width, height, viewBox, title, body) {
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="${viewBox}" role="img" aria-label="${escapeXml(title)}">
+  <title>${escapeXml(title)}</title>
+  <defs>
+    <style>${styles}</style>
     <clipPath id="language-bar"><rect x="50" y="431" width="333" height="11" rx="5.5" /></clipPath>
   </defs>
-  <rect width="844" height="505" fill="#0d1117" />
   <g class="ui">
-    <text class="heading" x="24" y="28">The agent stack</text>
-    <text class="eyebrow mono" x="201" y="27">${activityWindowDays}-day GitHub activity</text>
-    ${cards(data.featured_repositories)}
-    <rect class="card" x="25" y="379" width="384" height="106" rx="10" />
+    ${body}
+  </g>
+</svg>
+`;
+}
+
+function cardSvg(repo, color, width) {
+  return svgDocument(width + 2, 157, `0 0 ${width + 2} 157`, `${repo.name} on GitHub`, card(repo, { color }, 1, 1, width));
+}
+
+function summarySvg(data) {
+  const pullShark = data.achievements.find((achievement) => achievement.slug === "pull-shark");
+  const language = languagePanel(data.languages);
+  const body = `<rect class="card" x="25" y="379" width="384" height="106" rx="10" />
     <text class="name" x="50" y="414">Languages</text>
     <g clip-path="url(#language-bar)">
       ${language.segments}
@@ -303,9 +312,26 @@ function buildSvg(data) {
     <text class="label" x="624" y="453">pull shark</text>
     <text class="sub-label" x="624" y="469">${data.merged_pull_requests} merged PRs</text>
     <text class="metric" x="699" y="433">${data.achievements.length}</text>
-    <text class="label" x="699" y="453">achievements</text>
-  </g>
-</svg>\n`;
+    <text class="label" x="699" y="453">achievements</text>`;
+  return svgDocument(784, 108, "24 378 784 108", "Languages and profile totals", body);
+}
+
+function readmeBlock(repositories) {
+  const lines = repositories.map((repo, index) => {
+    const alone = index === repositories.length - 1 && index % 2 === 0;
+    const width = alone ? "99%" : "49%";
+    return `<a href="${repo.html_url}"><img src="./assets/card-${index + 1}.svg" width="${width}" alt="${escapeXml(repo.name)}: ${repo.pushes + repo.other_events} events in the last ${activityWindowDays} days"></a>`;
+  });
+  return [
+    "<!-- AGENT-STACK:START -->",
+    `<div align="center">`,
+    "",
+    ...lines,
+    `<img src="./assets/summary.svg" width="99%" alt="Languages and profile totals">`,
+    "",
+    "</div>",
+    "<!-- AGENT-STACK:END -->",
+  ].join("\n");
 }
 
 async function main() {
@@ -384,11 +410,23 @@ async function main() {
     featured_repositories: featuredRepositories,
   };
 
-  await mkdir(dirname(outputPath), { recursive: true });
-  await writeFile(outputPath, buildSvg(data), "utf8");
+  await mkdir(assetsDir, { recursive: true });
+  for (const file of await readdir(assetsDir)) {
+    if (/^card-\d+\.svg$/.test(file)) await rm(resolve(assetsDir, file));
+  }
+  const rows = data.featured_repositories;
+  for (const [index, repo] of rows.entries()) {
+    const alone = index === rows.length - 1 && index % 2 === 0;
+    await writeFile(resolve(assetsDir, `card-${index + 1}.svg`), cardSvg(repo, cardColors[index], alone ? 782 : 384), "utf8");
+  }
+  await writeFile(resolve(assetsDir, "summary.svg"), summarySvg(data), "utf8");
   await writeFile(dataPath, `${JSON.stringify(data, null, 2)}\n`, "utf8");
-  console.log(`Generated ${outputPath}`);
-  console.log(`Generated ${dataPath}`);
+
+  const readme = await readFile(readmePath, "utf8");
+  const pattern = /<!-- AGENT-STACK:START -->[\s\S]*?<!-- AGENT-STACK:END -->/;
+  if (!pattern.test(readme)) throw new Error("README.md is missing the AGENT-STACK markers.");
+  await writeFile(readmePath, readme.replace(pattern, () => readmeBlock(rows)), "utf8");
+  console.log(`Generated ${rows.length} cards, the summary, the data file and the README block.`);
 }
 
 await main();

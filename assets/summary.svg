@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="784" height="108" viewBox="24 378 784 108" role="img" aria-label="Languages and profile totals">
+  <title>Languages and profile totals</title>
+  <defs>
+    <style>
+      .ui { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .heading { fill: #f0f6fc; font-size: 22px; font-weight: 700; }
+      .eyebrow { fill: #7d8590; font-size: 13px; letter-spacing: .35px; }
+      .name { fill: #f0f6fc; font-size: 16px; font-weight: 700; }
+      .repo { fill: #7d8590; font-size: 10.5px; }
+      .body { fill: #9da7b3; font-size: 12.5px; }
+      .meta { fill: #9da7b3; font-size: 11.5px; text-transform: capitalize; }
+      .progress { fill: #7d8590; font-size: 9.5px; }
+      .active { fill: #3fb950; font-size: 11.5px; }
+      .quiet { fill: #d29922; font-size: 11.5px; }
+      .metric { fill: #f0f6fc; font-size: 25px; font-weight: 700; }
+      .metric-hot { fill: #f7812f; font-size: 25px; font-weight: 700; }
+      .label { fill: #9da7b3; font-size: 11.5px; }
+      .sub-label { fill: #7d8590; font-size: 9px; }
+      .card { fill: #0d1117; stroke: #30363d; }
+      .spark { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+    <clipPath id="language-bar"><rect x="50" y="431" width="333" height="11" rx="5.5" /></clipPath>
+  </defs>
+  <g class="ui">
+    <rect class="card" x="25" y="379" width="384" height="106" rx="10" />
+    <text class="name" x="50" y="414">Languages</text>
+    <g clip-path="url(#language-bar)">
+      <rect x="50.0" y="431" width="218.8" height="11" fill="#da5b0b" />
+      <rect x="268.8" y="431" width="45.6" height="11" fill="#4493c8" />
+      <rect x="314.4" y="431" width="31.6" height="11" fill="#3178c6" />
+      <rect x="346.0" y="431" width="37.0" height="11" fill="#6e7681" />
+    </g>
+    <text class="label" x="50" y="465">Jupyter 66%</text>
+    <text class="label" x="158" y="465">Python 14%</text>
+    <text class="label" x="242" y="465">TypeScript 9%</text>
+    <text class="label" x="333" y="465">Other 11%</text>
+    <rect class="card" x="423" y="379" width="384" height="106" rx="10" />
+    <text class="metric-hot" x="449" y="433">50</text>
+    <text class="label" x="449" y="453">public repos</text>
+    <text class="metric" x="545" y="433">6</text>
+    <text class="label" x="545" y="453">followers</text>
+    <text class="metric" x="624" y="433">x3</text>
+    <text class="label" x="624" y="453">pull shark</text>
+    <text class="sub-label" x="624" y="469">538 merged PRs</text>
+    <text class="metric" x="699" y="433">4</text>
+    <text class="label" x="699" y="453">achievements</text>
+  </g>
+</svg>

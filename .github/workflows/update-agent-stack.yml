@@ -39,12 +39,12 @@ jobs:
 
       - name: Commit updated data
         run: |
-          if git diff --quiet -- assets/agent-stack.svg assets/agent-stack.json; then
+          git add -A assets README.md
+          if git diff --cached --quiet; then
             echo "Agent stack data is already current."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/agent-stack.svg assets/agent-stack.json
           git commit -m "Update agent stack data"
           git push
