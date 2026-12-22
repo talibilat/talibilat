@@ -79,7 +79,7 @@
     <text class="label" x="545" y="453">followers</text>
     <text class="metric" x="624" y="433">x3</text>
     <text class="label" x="624" y="453">pull shark</text>
-    <text class="sub-label" x="624" y="469">538 merged PRs</text>
+    <text class="sub-label" x="624" y="469">366 merged PRs</text>
     <text class="metric" x="699" y="433">4</text>
     <text class="label" x="699" y="453">achievements</text>
   </g>
