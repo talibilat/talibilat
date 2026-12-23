@@ -26,7 +26,7 @@
     <rect class="card" x="1" y="1" width="782" height="155" rx="10" />
     <text class="name" x="22" y="35">limit-bar</text>
     <text class="repo mono" x="22" y="54">talibilat/limit-bar</text>
-    <path class="spark" stroke="#f7812f" d="M612.0 26.0 L622.7 48.0 L633.4 48.0 L644.1 48.0 L654.9 48.0 L665.6 48.0 L676.3 48.0 L687.0 48.0 L697.7 48.0 L708.4 48.0 L719.1 48.0 L729.9 48.0 L740.6 48.0 L751.3 48.0 L762.0 48.0" />
+    <path class="spark" stroke="#f7812f" d="M612.0 48.0 L622.7 48.0 L633.4 48.0 L644.1 48.0 L654.9 48.0 L665.6 48.0 L676.3 48.0 L687.0 48.0 L697.7 48.0 L708.4 48.0 L719.1 48.0 L729.9 48.0 L740.6 48.0 L751.3 48.0 L762.0 48.0" />
     <text class="body" x="22" y="80">A free macOS menu bar app for AI coding usage from Claude Code, Codex, Azure OpenAI, Anthropic, OpenAI, and local tools you</text>
     <text class="body" x="22" y="99">configure</text>
     <circle cx="26" cy="120" r="4.5" fill="#4493c8" />
