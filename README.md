@@ -17,7 +17,7 @@
 <!-- AGENT-STACK:START -->
 <div align="center">
 
-<a href="https://github.com/talibilat/tfactory"><img src="./assets/card-1.svg" width="99%" alt="tfactory: 7 events in the last 15 days"></a>
+<a href="https://github.com/talibilat/tfactory"><img src="./assets/card-1.svg" width="99%" alt="tfactory: 6 events in the last 15 days"></a>
 <img src="./assets/summary.svg" width="99%" alt="Languages and profile totals">
 
 </div>
