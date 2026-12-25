@@ -26,12 +26,12 @@
     <rect class="card" x="1" y="1" width="782" height="155" rx="10" />
     <text class="name" x="22" y="35">tfactory</text>
     <text class="repo mono" x="22" y="54">talibilat/tfactory</text>
-    <path class="spark" stroke="#58a6ff" d="M612.0 48.0 L622.7 48.0 L633.4 26.0 L644.1 48.0 L654.9 48.0 L665.6 48.0 L676.3 48.0 L687.0 48.0 L697.7 48.0 L708.4 48.0 L719.1 26.0 L729.9 48.0 L740.6 48.0 L751.3 48.0 L762.0 48.0" />
+    <path class="spark" stroke="#58a6ff" d="M612.0 48.0 L622.7 26.0 L633.4 48.0 L644.1 48.0 L654.9 48.0 L665.6 48.0 L676.3 48.0 L687.0 48.0 L697.7 48.0 L708.4 26.0 L719.1 48.0 L729.9 48.0 L740.6 48.0 L751.3 48.0 L762.0 48.0" />
     <text class="body" x="22" y="80">Agent skills that take a Jira ticket from To Do to a reviewed PR</text>
     <circle cx="26" cy="120" r="4.5" fill="#4493c8" />
     <text class="meta" x="36" y="124">Python</text>
     <text class="meta" x="113" y="124">public</text>
     <text class="active" x="162" y="124">▲ active</text>
-    <text class="progress mono" x="22" y="145">1 pushes / 15d  ·  1 other  ·  0 open  ·  pushed 4d ago</text>
+    <text class="progress mono" x="22" y="145">1 pushes / 15d  ·  1 other  ·  0 open  ·  pushed 5d ago</text>
   </g>
 </svg>
